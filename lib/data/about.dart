@@ -1,5 +1,5 @@
 /// Kept in step with pubspec.yaml by a test.
-const version = '0.3.0';
+const version = '0.4.0';
 
 /// The source, the manual and the place to report problems.
 const project = 'https://github.com/ChesterFritz/karga';

@@ -641,7 +641,7 @@ class _OfferRow extends StatelessWidget {
                             if (cheapest) Text('Cheapest', style: type(Txt.small, weight: Txt.strong, color: Tint.petrol, height: 1.25)),
                             PriceText(
                               p,
-                              size: 48,
+                              size: p.price < 100 ? 48 : 40, // five digits in the same box
                               color: cheapest ? Tint.petrol : ink.text,
                               fill: cheapest ? Tint.cheap : ink.canvas,
                               rollIn: arriving,

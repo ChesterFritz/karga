@@ -16,7 +16,7 @@
     "rate_limit": {
       // Per hour and internet address. Enough for testing, and it slows down anyone who
       // wants to pose as many drivers. Mobile networks put many phones behind one address,
-      // so raise it to about 1000 before a public launch.
+      // so raise it to about 1000 when many people start using it.
       "anonymous_users": 100
     },
     // Nobody signs in by email or phone, so those doors stay shut.

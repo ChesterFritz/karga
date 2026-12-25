@@ -100,7 +100,7 @@ class SettingsScreen extends StatelessWidget {
                     padding: const EdgeInsets.fromLTRB(16, 20, 16, 0),
                     decoration: BoxDecoration(border: Border(top: BorderSide(color: ink.rule))),
                     child: Text(
-                      'Karga $version${app.source.isSample ? '. Test version with sample prices.' : ''}',
+                      'Karga $version beta${app.source.isSample ? '. Test version with sample prices.' : ''}',
                       style: type(Txt.small, color: ink.soft),
                     ),
                   ),

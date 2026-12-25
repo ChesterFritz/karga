@@ -54,7 +54,7 @@ A price belongs to one station and one fuel. The rules are in `applyReport` in `
 
 **Cheapest** is decided in `cheapestOf`. Outdated prices never win. Neither does a lone report ₱5 or more below the middle price nearby. That is more likely a typo or a prank than a bargain, and it should not send anyone across town.
 
-**The rules live twice,** in `lib/data/prices.dart` and in `server/schema.sql`, with matching tests in `test/rules_test.dart` and `server/test.sql`. Keep them in step. The app's copy runs the test version. With a server, only the server's copy counts.
+**The rules live twice,** in `lib/data/prices.dart` and in `server/schema.sql`, with matching tests in `test/rules_test.dart` and `server/test.sql`. Keep them in step. The app's copy runs the sample version. With a server, only the server's copy counts.
 
 There is one small difference. The server looks at every report since the shown price began, so two drivers with the same price agree even if someone reported a third price in between. The app's copy remembers one waiting price only.
 

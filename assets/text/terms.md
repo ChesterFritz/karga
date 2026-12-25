@@ -6,7 +6,7 @@ These are the rules for using Karga. By using the app, you agree to them. If you
 
 ## What Karga is
 
-Karga is a free app that shows gas prices in the Philippines. Drivers report the prices, and every driver can see them. You do not need an account.
+Karga is a free app that shows gas prices in the Philippines. It is a personal project made and run by Chester Fritz Morcoso, and still a beta test. Drivers report the prices, and every driver can see them. You do not need an account.
 
 Karga is open source and has no link to any gas company. Brand names such as Petron, Shell and Caltex belong to their owners. They are here only so you can find the right station.
 

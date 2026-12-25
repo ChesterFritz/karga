@@ -376,7 +376,7 @@ class _DetailsState extends State<_Details> {
                       decoration: BoxDecoration(border: Border(top: line)),
                       child: Row(
                         children: [
-                          SizedBox(width: 76, child: Text(h.price.toStringAsFixed(2), style: figures(29, weight: weightFor(h.drivers), color: Colors.white))),
+                          SizedBox(width: h.price < 100 ? 76 : 92, child: Text(h.price.toStringAsFixed(2), style: figures(29, weight: weightFor(h.drivers), color: Colors.white))),
                           Expanded(child: Text(drivers(h.drivers), style: type(Txt.small, color: Colors.white))),
                           Text(span(h.from, h.to), style: type(Txt.small, color: Tint.petrolSoft)),
                         ],

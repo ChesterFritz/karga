@@ -2,6 +2,8 @@
 
 Version of December 26, 2026
 
+Karga is a personal project made and run by Chester Fritz Morcoso. "We" and "us" below mean the maker of Karga.
+
 ## The short version
 
 - Karga never asks for your name, phone number or email.

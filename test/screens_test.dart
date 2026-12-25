@@ -3,6 +3,7 @@ import 'dart:io';
 import 'dart:ui' show GestureSettings;
 
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:geolocator/geolocator.dart';
@@ -29,6 +30,7 @@ import 'package:karga/ui/liquid.dart';
 import 'package:karga/ui/meter.dart';
 import 'package:karga/ui/motion.dart';
 import 'package:karga/ui/parts.dart';
+import 'package:karga/ui/price_text.dart';
 import 'package:karga/ui/tint.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -49,6 +51,7 @@ class FakeSource implements PriceSource {
   Completer<void>? slow;
   final asked = <Fuel>[];
   final sent = <(String, Fuel, double)>[];
+  List<PastPrice> past = const [];
 
   @override
   bool get isSample => false;
@@ -70,7 +73,7 @@ class FakeSource implements PriceSource {
   }
 
   @override
-  Future<List<PastPrice>> history(Station station, Fuel fuel) async => const [];
+  Future<List<PastPrice>> history(Station station, Fuel fuel) async => past;
   @override
   Future<(Price, Outcome)> report(Station s, Fuel f, double price, Spot? from) async {
     if (problem case final p?) throw ReportProblem(p);
@@ -270,6 +273,18 @@ void main() {
     expect(find.byType(StationScreen), findsOneWidget);
     expect(find.text('You saw 62.10. It needs one more driver.'), findsOneWidget);
     expect(find.textContaining('once another driver agrees'), findsOneWidget);
+  });
+
+  testWidgets('a 1 in front starts a price over 100 pesos', (t) async {
+    await open(t, LogScreen(station: book['a']!, fuel: Fuel.premiumDiesel));
+    for (final (d, says) in [('1', 'Type the pump price'), ('0', 'Type the pump price'), ('5', 'Type the pump price'), ('5', 'Type the pump price'), ('0', 'Report ₱105.50'), ('7', 'Report ₱105.50')]) {
+      await t.tap(find.text(d).last);
+      await t.pump();
+      expect(find.text(says), findsOneWidget);
+    }
+    await t.tap(find.text('Report ₱105.50'));
+    await t.pumpAndSettle();
+    expect(source.sent, [('a', Fuel.premiumDiesel, 105.50)]);
   });
 
   testWidgets('a failed report keeps what was typed', (t) async {
@@ -842,7 +857,7 @@ void main() {
 
   // Small phone, large text: nothing may overflow.
   final screens = <String, Widget Function()>{
-    'station': () => StationScreen(station: book['b']!),
+    'station': () => StationScreen(station: book['b']!, open: Fuel.premium),
     'log': () => LogScreen(station: book['a']!, fuel: Fuel.premiumDiesel),
     'tank': () => TankScreen(offer: offer()),
     'ride': () => const RideScreen(),
@@ -854,5 +869,32 @@ void main() {
       await open(t, e.value(), size: const Size(360, 640), text: 1.6, saved: {'budget': 100, 'vehicle': 'Mitsubishi Mirage G4'});
       expect(t.takeException(), isNull);
     });
+  }
+
+  for (final (name, screen) in [('home', () => const HomeScreen()), ...screens.entries.map((e) => (e.key, e.value))]) {
+    for (final (phone, size, text) in [('normal', const Size(411, 914), 1.0), ('small', const Size(360, 640), 1.6)]) {
+      testWidgets('$name fits prices over 100 pesos on a $phone phone', (t) async {
+        final now = DateTime.now();
+        source.prices['a'] = {for (final f in Fuel.values) f: fresh(105.5, 4)};
+        source.prices['b'] = {for (final f in Fuel.values) f: fresh(118.88, 30, waiting: Waiting(117.4, 1, now))};
+        source.past = [PastPrice(108.88, 24, now.subtract(const Duration(days: 12)), now.subtract(const Duration(days: 8)))];
+        await open(t, screen(), size: size, text: text, saved: {'budget': 100}, settle: name != 'home');
+        expect(t.takeException(), isNull);
+        // Every price stays on one line.
+        final prices = find.textContaining(RegExp(r'^\d{3}\.\d\d$'), findRichText: true).evaluate();
+        if (name == 'station') expect(find.text('108.88'), findsOneWidget);
+        if (name == 'home') {
+          final shown = t.widgetList<PriceText>(find.byType(PriceText)).toList();
+          expect(shown, isNotEmpty);
+          for (final p in shown) {
+            final number = TextPainter(text: TextSpan(text: p.price.price.toStringAsFixed(2), style: figures(p.size, weight: 800)), textDirection: TextDirection.ltr)..layout();
+            expect(number.width, lessThan(100)); // the yellow box is 108 wide
+          }
+        }
+        for (final p in prices.map((e) => e.renderObject).whereType<RenderParagraph>()) {
+          expect(p.size.height, lessThan(p.textScaler.scale(p.text.style!.fontSize!) * 1.9), reason: p.text.toPlainText());
+        }
+      });
+    }
   }
 }

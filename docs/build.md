@@ -13,9 +13,9 @@ How to build Karga yourself, from an empty computer to your own version with a s
 - [Refresh the station list](#refresh-the-station-list)
 - [Make it your own](#make-it-your-own)
 - [Another country](#another-country)
-- [Before a public launch](#before-a-public-launch)
+- [Before leaving beta](#before-leaving-beta)
 
-The first three sections are enough to get the test version on a phone. It uses made-up prices and needs no server and no keys.
+The first three sections are enough to get the sample version on a phone. It uses made-up prices and needs no server and no keys.
 
 ## What you need
 
@@ -68,7 +68,7 @@ flutter run
 The first build takes several minutes, because Gradle downloads what it needs. Later ones are much faster.
 While `flutter run` is active, press `r` to load your changes, `R` to start over and `q` to stop.
 
-Some things to know about the test version:
+Some things to know about the sample version:
 
 - **An emulator usually thinks it is in California,** where Karga knows no stations. Send it to Quezon City. Longitude comes first.
   `adb` is in the `platform-tools` folder of the Android SDK:
@@ -236,7 +236,7 @@ Google Play needs a file signed with your own key. Do this once.
    keytool -genkey -v -keystore /path/to/karga-upload.jks -keyalg RSA -keysize 2048 -validity 10000 -alias upload
    ```
 
-2. **Tell the build about it.** Create `android/key.properties`:
+2. **Tell the build about it.** Create `android/key.properties`. With this file there, every release build uses your key:
 
    ```properties
    storePassword=your-password
@@ -245,42 +245,7 @@ Google Play needs a file signed with your own key. Do this once.
    storeFile=/path/to/karga-upload.jks
    ```
 
-3. **Use it** in `android/app/build.gradle.kts`. Add this as the first line of the file:
-
-   ```kotlin
-   import java.util.Properties
-   ```
-
-   Add these lines between the `plugins { }` block and the `android { }` block:
-
-   ```kotlin
-   val keyFile = rootProject.file("key.properties")
-   val keys = Properties().apply { if (keyFile.exists()) keyFile.inputStream().use { load(it) } }
-   ```
-
-   Then replace the `buildTypes` block inside `android { }` with this:
-
-   ```kotlin
-   signingConfigs {
-       if (keyFile.exists()) {
-           create("release") {
-               storeFile = file(keys.getProperty("storeFile"))
-               storePassword = keys.getProperty("storePassword")
-               keyAlias = keys.getProperty("keyAlias")
-               keyPassword = keys.getProperty("keyPassword")
-           }
-       }
-   }
-
-   buildTypes {
-       release {
-           // Without a key of your own, the debug key, so anyone can still build it.
-           signingConfig = signingConfigs.getByName(if (keyFile.exists()) "release" else "debug")
-       }
-   }
-   ```
-
-4. **Build the bundle** with `flutter build appbundle` and the two values from the section above. It ends up in `build/app/outputs/bundle/release/app-release.aab`.
+3. **Build the bundle** with `flutter build appbundle` and the two values from the section above. It ends up in `build/app/outputs/bundle/release/app-release.aab`.
 
 > [!CAUTION]
 > Never commit the key or `key.properties`. Git already ignores both. Keep a copy of the key and its password somewhere safe.
@@ -396,16 +361,16 @@ Karga is made for the Philippines, but most of that sits in a few places.
 | Peso amounts to spend | `_Budgets` and `_problem` in `lib/screens/tank_screen.dart` |
 | Vehicles | `lib/data/settings.dart` |
 
-**Watch the four digits.** A price is typed as two digits, a point and two digits, and the database stores two decimals. Countries with prices like 1.859 or 15,000
+**Watch the digits.** A price is typed as two digits, a point and two digits, or three before the point if it starts with a 1. The database stores two decimals. Countries with prices like 1.859 or 15,000
 need a different way to type them in `lib/screens/log_screen.dart`, another number type in `server/schema.sql`, and other rounding wherever the code says `toStringAsFixed(2)`.
 
 Then rebuild the station list, run all tests and fix the ones that expect Manila or pesos. The terms and the privacy policy also name Philippine laws. They need a new version for your country, not only a translation.
 
-## Before a public launch
+## Before leaving beta
 
 **Texts and law**
 
-- [ ] Put the maker's name and a contact address in the terms and the privacy policy.
+- [ ] Put a private contact address in the terms and the privacy policy. They name the maker, but only point to the public issues page.
 - [ ] Have both texts reviewed by a lawyer. They are drafts. The privacy policy has to fit the Philippine Data Privacy Act (RA 10173).
 - [ ] Put the privacy policy on a web page. Google Play asks for its address.
 

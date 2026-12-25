@@ -2,7 +2,7 @@
 
 Karga shows gas prices near you in the Philippines. Drivers log the price they see at the pump, and the app shows each price with its date and how many drivers reported it.
 
-> **This is a test version.** The prices in it are made up, and what you log stays on your phone. The app says "Sample prices, not real" next to them. Sharing prices with other drivers comes with the final version.
+> **Karga is a beta test, and it is new.** The map starts without prices, and they appear as people log them. The pictures in this manual show sample prices. If your app says "Sample prices, not real", you have the sample version: its prices are made up, and what you log stays on your phone.
 
 ## Contents
 
@@ -124,7 +124,7 @@ If the pump shows the same price as the app, open the station, open the fuel and
 1. Tap **Log a price** on the main screen. Karga picks the station closest to you.
 2. If it is the wrong station, tap **Change** and pick the right one.
 3. Check the fuel in the bar.
-4. Type the four digits on the pump. For 63.75, type 6 3 7 5.
+4. Type the digits on the pump, without the point. For 63.75, type 6 3 7 5. For 105.50, type 1 0 5 5 0.
 5. Tap the **Report** button. It shows the price you typed.
 
 Karga warns you when a number looks unusual. Check the number and the fuel, then report it if it is right.
@@ -137,7 +137,7 @@ A new price does not replace the old one at once. It waits until a second driver
 
 If you are the only driver who reported a price, log the right one. It replaces yours at once.
 
-**Why a report can be refused (final version)**
+**Why a report can be refused**
 
 | Message | What it means |
 |---|---|
@@ -146,7 +146,7 @@ If you are the only driver who reported a price, log the right one. It replaces 
 | "That price looks wrong. Check the number and the fuel." | The price is outside ₱20 to ₱200. Usually the **Report** button already stays gray. |
 | "That is a lot of reports. Try again in an hour." | You sent 30 reports in the last hour. |
 
-One phone counts once for the same price, station and week. The test version does not check how far away you are, so you can try it at home.
+One phone counts once for the same price, station and week. The sample version does not check how far away you are, so you can try it at home.
 
 ## Alerts near cheap gas
 
@@ -201,7 +201,7 @@ Tap one of the three pictures: **Same as phone**, **Light** or **Dark**. The app
 **Your data**
 
 - **Phone permissions** opens your phone's own settings for Karga, for example to turn location on or off.
-- **Delete my data** clears everything Karga keeps on this phone. It asks you first. Alerts stop and the app starts again with the first question. In the final version, prices you already logged stay for other drivers.
+- **Delete my data** clears everything Karga keeps on this phone. It asks you first. Alerts stop and the app starts again with the first question. Prices you already logged stay for other drivers.
 
 **About**
 
@@ -225,7 +225,7 @@ It ends when your phone stops saving battery. To keep it on all the time, use **
 
 ## Weak signal or no internet
 
-The map and the prices come from the internet. In the test version only the map does, because the sample prices are inside the app.
+The map and the prices come from the internet. In the sample version only the map does, because its prices are inside the app.
 
 - "No signal. These prices may have changed." means you see the prices that were loaded earlier.
 - "No signal, could not load" on a price board means Karga does not know that price. It does not mean that nobody reported it.
@@ -258,7 +258,7 @@ No. Karga never asks for your name, number or email.
 No. They come from drivers and can be wrong or late. The price on the pump is the one you pay.
 
 **Who can see what I logged?**
-In the test version, nobody. It stays on your phone. In the final version, others see the price, the date and the number of drivers, and never who reported it.
+Others see the price, the date and the number of drivers, and never who reported it. In the sample version nobody sees it, because it stays on your phone.
 
 **My station is missing. What can I do?**
 The stations come from OpenStreetMap, a map that anyone can edit. Add the station at [openstreetmap.org](https://www.openstreetmap.org). It appears in Karga after the station list in the app is updated.

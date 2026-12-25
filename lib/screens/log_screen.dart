@@ -10,7 +10,8 @@ import '../ui/parts.dart';
 import '../ui/words.dart';
 import 'station_screen.dart';
 
-/// Four digits and a tap: 6 3 7 5 is 63.75.
+/// Four digits and a tap: 6 3 7 5 is 63.75. No gas costs less than 20 pesos, so
+/// a 1 in front can only be the start of a hundred: 1 0 5 5 0 is 105.50.
 class LogScreen extends StatefulWidget {
   const LogScreen({super.key, required this.station, required this.fuel});
   final Station station;
@@ -24,6 +25,7 @@ class _LogScreenState extends State<LogScreen> {
   late Station _station = widget.station;
   late Fuel _fuel = widget.fuel;
   String _typed = '';
+  int get _digits => _typed.startsWith('1') ? 5 : 4;
   bool _picking = false, _sending = false;
   int _refused = 0;
   final _button = GlobalKey();
@@ -60,9 +62,9 @@ class _LogScreenState extends State<LogScreen> {
   @override
   Widget build(BuildContext context) {
     final app = AppScope.of(context), ink = Tint.of(context), last = app.priceAt(_station, _fuel), now = DateTime.now();
-    final full = _typed.length == 4, value = full ? int.parse(_typed) / 100 : 0.0;
+    final full = _typed.length == _digits, value = full ? int.parse(_typed) / 100 : 0.0;
     final odd = full && (last != null ? (value - last.price).abs() > 8 : value < 40 || value > 120);
-    final zeros = _typed.padRight(4, '0'), shown = '${zeros.substring(0, 2)}.${zeros.substring(2)}';
+    final whole = _digits - 2, zeros = _typed.padRight(_digits, '0'), shown = '${zeros.substring(0, whole)}.${zeros.substring(whole)}';
     Color tone(int i) => i < _typed.length ? ink.text : ink.rule;
     return Scaffold(
       body: SafeArea(
@@ -156,7 +158,7 @@ class _LogScreenState extends State<LogScreen> {
                               size: 170,
                               weight: 640,
                               color: ink.text,
-                              inks: [tone(0), tone(1), tone(2), tone(2), tone(3)],
+                              inks: [for (var i = 0; i < whole; i++) tone(i), tone(whole), tone(whole), tone(whole + 1)],
                               label: _typed.isEmpty ? 'No price yet' : '$shown pesos per liter',
                             ),
                           ),
@@ -186,7 +188,7 @@ class _LogScreenState extends State<LogScreen> {
                 onKey: (k) => setState(() {
                   if (k == 'Delete') {
                     if (_typed.isNotEmpty) _typed = _typed.substring(0, _typed.length - 1);
-                  } else if (_typed.length < 4) {
+                  } else if (_typed.length < _digits) {
                     _typed += k;
                   }
                 }),

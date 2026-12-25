@@ -24,7 +24,7 @@ A project by [Chester Fritz Morcoso](https://github.com/ChesterFritz).
 > [!IMPORTANT]
 > **This is a small project of mine, built with AI. For now it is a beta test,** so expect rough edges.
 >
-> In this version **all prices are made up**, and what you log stays on your phone. A shared server exists and is being tested, but it is not open to the public yet.
+> **It just went live,** so the map starts without prices. They appear as people log them. The pictures below show sample prices.
 > It has run on an Android emulator only, never on a real phone or an iPhone.
 
 ## Download
@@ -44,7 +44,7 @@ You need Android 7.0 or newer. The iPhone version comes later.
 - **Map and list.** Nearby prices for your fuel, cheapest first. The map can fill the whole screen.
 - **How sure a price is.** The more drivers agree, the bolder the number. A hollow number is from before this week's price change.
 - **Your tank.** Drag the gauge to what you have left. Every station then shows what a full tank costs, or how far ₱100 goes.
-- **Log a price.** Four digits, or one tap on "Same price" when the board still matches.
+- **Log a price.** Type what the pump says, or one tap on "Same price" when the board still matches.
 - **Light, dark or like your phone.** Pick a look in Settings.
 - **Low battery mode.** It follows your phone's battery saver, or stays on if you want. Nothing moves and your location is read less often.
 - **Alerts, if you want them.** Your phone can sound when you get close to the cheapest station on a trip.
@@ -75,7 +75,7 @@ the full-screen map, the low battery mode and the settings. I chose the database
 - **Tests.** The app and the database rules each have their own automatic tests, in [`test`](test) and [`server/test.sql`](server/test.sql).
 - **Open data.** All 10,729 gas stations come from OpenStreetMap.
 
-**Where it stands.** The app works on an Android emulator, also with a real shared server. Next come real phones, then opening the server to everyone.
+**Where it stands.** The app and its server went live on December 26, 2026, as a beta. So far it has only been tested on an Android emulator. Next come tests on real phones, the Play Store and the iPhone version.
 
 ## How it works
 
@@ -103,7 +103,7 @@ flowchart TD
 ```
 
 Yellow means one thing in Karga: the cheapest. A lone report far below everyone else never gets it.
-The 2 km check happens on the server, so the test version does not have it.
+The 2 km check happens on the server, so the sample version you build yourself does not have it.
 
 More detail, and how the app is put together: [How it works](docs/how-it-works.md).
 
@@ -118,7 +118,7 @@ flutter pub get
 flutter run
 ```
 
-This starts the test version with sample prices. It needs no server and no keys. The map itself needs an internet connection.
+This starts Karga with sample prices, kept on your device. It needs no server and no keys. The map itself needs an internet connection.
 
 > [!TIP]
 > An emulator usually thinks it is in California, where Karga knows no stations. Send it to Quezon City with
@@ -160,8 +160,8 @@ docs          the guides
 ## Your data
 
 - There is no account, no ads and no tracking. Your vehicle and tank details stay on your phone.
-- In the test version, so do the prices you log. The app only downloads pieces of the map.
-- With a shared server, a report sends your position once to check that you are at the station. The server does not store it.
+- When you report a price, the app sends your position once, to check that you are at the station. The server does not store it.
+- Your first report gives your phone a random sign-in, so each phone counts once.
 
 The full text is in the [privacy policy](assets/text/privacy.md).
 
@@ -182,11 +182,11 @@ Bug reports, ideas and pull requests are welcome in the [issues](https://github.
 
 ## Known limits
 
-- Sample prices only, unless you build it with a server of your own. The shared server is still being tested.
+- The app is new, so most places have no prices yet.
+- The server runs on a free plan. It can be slow or away for a while.
 - Not yet tried on a real phone. How much the low battery mode saves has not been measured.
 - The iPhone version has never been built. [Some parts need work first](docs/build.md#iphone).
 - Philippines only, and English only.
-- Prices are typed as four digits, so the highest one is 99.99.
 - Some phones close apps to save battery, which also stops the alerts.
 
 ## License and credits
