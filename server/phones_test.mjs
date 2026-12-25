@@ -1,7 +1,10 @@
-// Two pretend phones talking to the local test server (start server/dev.sh first).
+// Pretend phones talking to the local test server (start server/dev.sh first).
+// With KARGA_URL and KARGA_KEY set they talk to that server instead. They leave
+// made-up prices behind there, so only do that before anyone uses it.
 import { execFileSync } from 'node:child_process';
 import assert from 'node:assert/strict';
-const url = 'http://127.0.0.1:54321', key = execFileSync('node', [new URL('dev.mjs', import.meta.url).pathname, 'key']).toString().trim();
+const url = process.env.KARGA_URL ?? 'http://127.0.0.1:54321';
+const key = process.env.KARGA_KEY ?? execFileSync('node', [new URL('dev.mjs', import.meta.url).pathname, 'key']).toString().trim();
 const call = async (path, token = key, body) => {
   const r = await fetch(url + path, { method: body ? 'POST' : 'GET', headers: { apikey: key, ...(token !== key && { Authorization: `Bearer ${token}` }), 'Content-Type': 'application/json' }, body: body && JSON.stringify(body) });
   return [r.status, await r.json()];

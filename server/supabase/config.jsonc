@@ -1,0 +1,26 @@
+{
+  "$schema": "https://supabase.com/schemas/config/v1.json",
+  // Karga's settings for Supabase. Everything not listed here keeps its default.
+  // Put them on the linked project with: supabase config push --workdir server
+  "project_id": "karga",
+
+  "api": {
+    // The app counts on this number to know when it has every price in an area.
+    "max_rows": 1000
+  },
+
+  "auth": {
+    // A phone's first report creates an anonymous sign-in, which is how each phone counts once.
+    "enable_signup": true,
+    "enable_anonymous_sign_ins": true,
+    "rate_limit": {
+      // Per hour and internet address. Enough for testing, and it slows down anyone who
+      // wants to pose as many drivers. Mobile networks put many phones behind one address,
+      // so raise it to about 1000 before a public launch.
+      "anonymous_users": 100
+    },
+    // Nobody signs in by email or phone, so those doors stay shut.
+    "email": { "enabled": false },
+    "sms": { "enabled": false }
+  }
+}

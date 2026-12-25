@@ -157,20 +157,65 @@ The two values are read when the app is built. Without `KARGA_URL`, the app uses
 
 [Supabase](https://supabase.com) hosts the PostgreSQL database that all phones share. Karga needs no other server.
 
-1. **Create a project,** a free one to begin with. For the Philippines, choose the region Southeast Asia (Singapore).
-2. **Allow anonymous sign-ins** in Authentication. The first report from a phone quietly creates one. That is how each phone counts once, without an account.
-3. **Raise the limit** for anonymous sign-ins under Rate Limits, from 30 to about 1000 an hour. The limit is per internet address,
-   and mobile networks put many phones behind one address.
-4. **Create the tables and rules.** Paste `server/schema.sql` into the SQL editor and run it. Running it again later is safe.
-5. **Add the stations.** In the table editor, import `server/stations.csv` into the table `stations`.
-6. **Leave "Max rows" at 1000** in the API settings. The app counts on that number to know when it has every price in an area.
-7. **Build the app** with your project's address and its publishable key. The key starts with `sb_publishable_` and is under Settings, API Keys:
+You need a free account and the [Supabase CLI](https://supabase.com/docs/guides/local-development/cli/getting-started). Tested with CLI 3.8.0.
+Run everything from the project's folder.
+
+1. **Sign in** and create a project. For the Philippines, `ap-southeast-1` (Singapore) is the closest region.
+   Choose a long database password and keep it somewhere safe. The app never needs it.
 
    ```sh
-   flutter build appbundle --dart-define=KARGA_URL=https://PROJECT.supabase.co --dart-define=KARGA_KEY=PUBLIC_KEY
+   supabase login
+   supabase orgs create Karga
+   supabase projects create karga --org-id ORG --region ap-southeast-1 --db-password PASSWORD
    ```
 
-   For a file you can install directly, use `flutter build apk --release` with the same two values.
+   The last command shows the project's address, `https://PROJECT.supabase.co`. Use that `PROJECT` name below.
+
+2. **Create the tables and rules.** Running this again later is safe.
+
+   ```sh
+   supabase db query --remote=PROJECT -f server/schema.sql
+   ```
+
+3. **Add the stations.** On the website, open the table `stations` in the table editor and import `server/stations.csv`. It has 10,729 rows.
+4. **Apply the settings** in `server/supabase/config.jsonc`. The first command only shows what would change.
+
+   ```sh
+   supabase config diff --remote=PROJECT --workdir server
+   supabase config push --remote=PROJECT --workdir server
+   ```
+
+   They do three things:
+   - They allow anonymous sign-ins. The first report from a phone quietly creates one. That is how each phone counts once, without an account.
+   - They turn off sign-in by email, which Karga does not use.
+   - They keep "Max rows" at 1000. The app counts on that number to know when it has every price in an area.
+
+5. **Run the security check.**
+
+   ```sh
+   supabase db advisors --remote=PROJECT
+   ```
+
+   Four warnings are expected. Three say that anyone can read stations, prices and price history. One says that signed-in phones can call `report_price`.
+   Look into anything else.
+
+6. **Save the address and the public key** in `server/live.json`, which git ignores.
+   `supabase projects api-keys --remote=PROJECT` lists the keys. The right one starts with `sb_publishable_`.
+
+   ```json
+   { "KARGA_URL": "https://PROJECT.supabase.co", "KARGA_KEY": "sb_publishable_..." }
+   ```
+
+7. **Build the app** with it:
+
+   ```sh
+   flutter build apk --release --dart-define-from-file=server/live.json
+   ```
+
+   For Google Play, use `flutter build appbundle` with the same option.
+
+To test the server with pretend phones, set `KARGA_URL` and `KARGA_KEY` and run `node server/phones_test.mjs`.
+It leaves made-up prices and 23 anonymous sign-ins behind, so only do this before anyone uses the server, and delete them afterwards.
 
 > [!CAUTION]
 > Never put the secret key (`sb_secret_...`) or the database password in the app, in this repository or in a chat.
@@ -370,6 +415,8 @@ Then rebuild the station list, run all tests and fix the ones that expect Manila
       and those of the last hour for the limit of 30. Nothing is deleted by itself today.
 - [ ] Make it possible to delete someone's reports from the server. The app cannot do that yet. "Delete my data" removes the anonymous sign-in from the phone,
       and after that nobody can tell which reports were theirs. So the server has to be asked first.
+- [ ] Raise the limit for anonymous sign-ins in `server/supabase/config.jsonc` from 100 to about 1000 an hour, and push it.
+      The limit is per internet address, and mobile networks put many phones behind one address.
 - [ ] Move Supabase to a paid plan, so it does not pause. Look at the backup settings too.
 - [ ] Read the [terms of OpenFreeMap](https://openfreemap.org/tos/). The map tiles are free, but come without any guarantee. For many users, look at hosting them yourself or paying for a service. The addresses are in `lib/ui/map_style.dart`.
 

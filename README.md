@@ -4,7 +4,7 @@
   <a href="LICENSE"><img alt="MIT license" src="https://img.shields.io/badge/license-MIT-FFCF24?style=for-the-badge&labelColor=00414C"></a>
   <img alt="For Android" src="https://img.shields.io/badge/for-Android-FFFFFF?style=for-the-badge&labelColor=00414C">
   <img alt="Built with Flutter 3.47" src="https://img.shields.io/badge/Flutter-3.47-C8DFE1?style=for-the-badge&labelColor=00414C">
-  <img alt="Status: test version" src="https://img.shields.io/badge/status-test_version-FFB27A?style=for-the-badge&labelColor=00414C">
+  <img alt="Status: beta test" src="https://img.shields.io/badge/status-beta_test-FFB27A?style=for-the-badge&labelColor=00414C">
 </p>
 
 <p align="center">
@@ -19,7 +19,9 @@
 Each price says how many drivers reported it and when, so you can tell a solid price from a lone or old one.
 
 > [!IMPORTANT]
-> This is a test version. **All prices are made up**, and there is no shared server yet: what you log stays on your phone.
+> **This is a small project of mine, built with AI. For now it is a beta test,** so expect rough edges.
+>
+> In this version **all prices are made up**, and what you log stays on your phone. A shared server exists and is being tested, but it is not open to the public yet.
 > It has run on an Android emulator only, never on a real phone or an iPhone.
 
 ## What it does
@@ -114,7 +116,7 @@ your own shared server on Supabase, signing for Google Play, the iPhone version,
 | [MapLibre](https://maplibre.org) | The map | Open source, styled in the app's own colors, no key |
 | [OpenFreeMap](https://openfreemap.org) | Map tiles | Free, no account, keeps no internet addresses in its access logs |
 | [OpenStreetMap](https://www.openstreetmap.org) | 10,729 gas stations | Open data, bundled with the app so the list also works without a signal |
-| [Supabase](https://supabase.com) (PostgreSQL) | Shared prices, later | The rules run inside the database, so no phone can go around them |
+| [Supabase](https://supabase.com) (PostgreSQL) | Shared prices | The rules run inside the database, so no phone can go around them |
 
 ```
 lib/data      prices, stations, settings, and where prices come from
@@ -153,7 +155,7 @@ Bug reports, ideas and pull requests are welcome in the [issues](https://github.
 
 ## Known limits
 
-- Sample prices only. There is no public server.
+- Sample prices only, unless you build it with a server of your own. The shared server is still being tested.
 - Not yet tried on a real phone. How much the low battery mode saves has not been measured.
 - The iPhone version has never been built. [Some parts need work first](docs/build.md#iphone).
 - Philippines only, and English only.

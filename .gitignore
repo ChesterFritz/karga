@@ -51,3 +51,8 @@ app.*.map.json
 /dist/
 /android/.kotlin/
 android/key.properties
+
+# The linked Supabase project and its address: yours, not the repo's
+/server/supabase/.temp/
+/supabase/
+/server/live.json
