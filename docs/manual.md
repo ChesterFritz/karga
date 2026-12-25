@@ -26,10 +26,11 @@ Karga shows gas prices near you in the Philippines. Drivers log the price they s
 
 **Android**
 
-1. Build the app file, called an APK. The steps are in [the build guide](build.md).
-2. Copy the APK to your phone and tap it.
-3. If Android asks, allow installing apps from this source.
-4. Tap Install, then open Karga.
+1. On your phone, open [the download page](https://github.com/ChesterFritz/karga/releases/latest) and tap the file that ends in `.apk`.
+2. Open the file when it is there. If Android asks, allow installing apps from your browser.
+3. Tap **Install**, then open Karga. Android may warn you, because the app does not come from the Play Store.
+
+You need Android 7.0 or newer. To make the file yourself, see [the build guide](build.md).
 
 **iPhone**
 

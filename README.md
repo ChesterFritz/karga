@@ -8,10 +8,10 @@
 </p>
 
 <p align="center">
+  <a href="#download"><b>Download</b></a> ·
   <a href="#what-it-does"><b>What it does</b></a> ·
   <a href="#about-this-project"><b>About this project</b></a> ·
   <a href="#how-it-works"><b>How it works</b></a> ·
-  <a href="#try-it"><b>Try it</b></a> ·
   <a href="#build-your-own"><b>Build your own</b></a> ·
   <a href="#documentation"><b>Documentation</b></a>
 </p>
@@ -26,6 +26,11 @@ A project by [Chester Fritz Morcoso](https://github.com/ChesterFritz).
 >
 > In this version **all prices are made up**, and what you log stays on your phone. A shared server exists and is being tested, but it is not open to the public yet.
 > It has run on an Android emulator only, never on a real phone or an iPhone.
+
+## Download
+
+**[Get the latest version for Android](https://github.com/ChesterFritz/karga/releases/latest).** The page says what is new, what to expect and how to install it.
+You need Android 7.0 or newer. The iPhone version comes later.
 
 ## What it does
 
@@ -102,7 +107,7 @@ The 2 km check happens on the server, so the test version does not have it.
 
 More detail, and how the app is put together: [How it works](docs/how-it-works.md).
 
-## Try it
+## Run it from the code
 
 You need [Flutter](https://docs.flutter.dev/get-started/install) 3.47 and an Android emulator, or an Android phone with USB debugging.
 
