@@ -9,6 +9,7 @@
 
 <p align="center">
   <a href="#what-it-does"><b>What it does</b></a> ·
+  <a href="#about-this-project"><b>About this project</b></a> ·
   <a href="#how-it-works"><b>How it works</b></a> ·
   <a href="#try-it"><b>Try it</b></a> ·
   <a href="#build-your-own"><b>Build your own</b></a> ·
@@ -17,6 +18,8 @@
 
 **Karga shows what gas costs near you in the Philippines, as reported by the people who fill up there.**
 Each price says how many drivers reported it and when, so you can tell a solid price from a lone or old one.
+
+A project by [Chester Fritz Morcoso](https://github.com/ChesterFritz).
 
 > [!IMPORTANT]
 > **This is a small project of mine, built with AI. For now it is a beta test,** so expect rough edges.
@@ -49,6 +52,25 @@ Each price says how many drivers reported it and when, so you can tell a solid p
 </p>
 
 New to the app? The [manual](docs/manual.md) goes through every screen.
+
+## About this project
+
+I wanted an app where people share what gas costs near them, and where you can see the date and how many drivers stand behind each price.
+It is made for people who drive for a living: motorcycle taxi and delivery riders, taxi and ride-hailing drivers.
+
+**My part.** The idea, who it is for, and what goes into it: the number of drivers and the date on every price, the cost of filling your own tank or buying ₱500 of gas,
+the full-screen map, the low battery mode and the settings. I chose the database, looked at versions of the app in an emulator and said what to change.
+
+**The AI's part.** [Claude Code](https://claude.com/claude-code) designed the screens and wrote the code, the tests and these documents, following my directions.
+
+**Worth a look**
+
+- **Security.** The database checks every report itself, so a changed app cannot go around the rules. App users cannot see who reported what. See [`server/schema.sql`](server/schema.sql).
+- **Privacy.** No account and no tracking. Your position is checked once when you report a price, and is not saved with it. See [your data](#your-data).
+- **Tests.** The app and the database rules each have their own automatic tests, in [`test`](test) and [`server/test.sql`](server/test.sql).
+- **Open data.** All 10,729 gas stations come from OpenStreetMap.
+
+**Where it stands.** The app works on an Android emulator, also with a real shared server. Next come real phones, then opening the server to everyone.
 
 ## How it works
 
